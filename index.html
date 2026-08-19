@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>穎川堂麵包預訂表單</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="stylesheet" href="./main.css"/>
+    <script src="./universal.js"></script>
+    <script src="./main.js"></script>
+  </head>
+  <body>
+    <main id="main">
+      <div id="rest_msg" class="card loading">
+        <h1>穎川堂麵包預訂</h1>
+        <div>讀取中...</div>
+      </div>
+      <div id="rest_msg" class="card rest">
+        <h1>穎川堂麵包預訂</h1>
+        <img id="rest_img"/>
+        <div id="rest_notice">休息</div>
+      </div>
+      <div id="start_area" class="card normal">
+        <h1>穎川堂麵包預訂</h1>
+        <div id="start_notice">讀取中...</div>
+      </div>
+      <div id="count_area" class="card normal">
+        <h2>口味和數量</h2>
+        <img id="count_img"/>
+        <div class="show_hint enter_row">
+          <span>本次下單出爐時間：</span>
+          <select id="out_oven_date_select" onchange="get_orderable_count()">
+            <option value="" hidden>讀取中...</option>
+          </select>
+        </div>
+        <div id="remain_count_el" class="show_hint">...</div>
+        <table id="count_table" class="table">
+          <tbody>
+            <tr><td>正在讀取口味列表...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="pickup_method_area" class="card normal">
+        <h2>取貨方式</h2>
+        <img id="pickup_method_img"/>
+        <label>
+          <span>選擇取貨方式：</span>
+          <select id="pickup_method_select">
+            <option value="烘焙廚房自取" selected>烘焙廚房自取</option>
+            <option value="店鋪約取">店鋪約取</option>
+            <option value="711常溫">7-ELEVEN-常溫(不切片)</option>
+            <option value="711冷凍">7-ELEVEN-冷凍(有切片)</option>
+          </select>
+        </label>
+        <table id="info_table" class="table">
+          <tbody>
+            <tr><td>姓名</td><td><input id="info_name"/></td></tr>
+            <tr><td>電話</td><td><input id="info_phone"/></td></tr>
+            <tr class="hidden"><td>日期</td><td><input id="info_pickup_date"/></td></tr>
+            <tr class="hidden"><td>下午時間</td><td><input id="info_pickup_time"/></td></tr>
+            <tr class="hidden"><td>取件門市</td><td><input id="info_pickup_store"/></td></tr>
+            <tr><td>備註</td><td><textarea id="remark_el"></textarea></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button id="submit_btn" onclick="submit()">送出</button>
+    </main>
+  </body>
+</html>

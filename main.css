@@ -1,0 +1,251 @@
+body {
+  margin: 0;
+  background: #e1c4b1;
+  font-family: system-ui;
+  font-size: 20px;
+  line-height: 1.6;
+}
+h1, h2 {
+  all: unset;
+  display: block;
+  font-weight: bold;
+  color: #7d4e30;
+}
+h1 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+h2 {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+.show_hint {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 12px 0;
+  color: #cc5306;
+}
+#remain_count_el:empty { display: none; }
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+  h1 {
+    font-size: 30px;
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+  .show_hint {
+    font-size: 20px;
+    margin: 12px 0;
+    line-height: 1.2;
+  }
+}
+
+#main[state="normal"] .rest {
+  display: none;
+}
+
+#main {
+  box-sizing: border-box;
+  height: 100vh;
+  padding: 24px;
+  overflow: hidden auto;
+}
+.card {
+  display: none;
+  box-sizing: border-box;
+  margin: 24px auto;
+  padding: 24px;
+  border-radius: 8px;
+  max-width: 900px;
+  background: #fff;
+  box-shadow: 10px 10px 20px #0003;
+}
+#main:not([state]) .card.loading,
+#main[state="normal"] .card.normal,
+#main[state="rest"] .card.rest {
+  display: block;
+}
+@media (max-width: 768px) {
+  #main {
+    padding: 8px;
+  }
+  .card {
+    padding: 16px;
+  }
+}
+
+
+
+input {
+  all: unset;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  padding: 0 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+input[type="number"] {
+  text-align: center;
+}
+input:disabled {
+  border-color: #0000;
+}
+.num_input_set {
+  display: flex;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.num_input_set:has([disabled]) {
+  border-color: #0000;
+}
+.num_input_set input {
+  border-radius: 0;
+  border: none;
+}
+.num_input_set input::-webkit-outer-spin-button, .num_input_set input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.num_input_set input[type=number] { -moz-appearance: textfield; }
+.num_input_set button {
+  all: unset;
+  display: block;
+  width: 28px;
+  background: #d5e4f5;
+  font-size: 28px;
+  line-height: 1;
+  flex-shrink: 0;
+  text-align: center;
+  font-weight: bold;
+  cursor: pointer;
+}
+.num_input_set button:disabled { display: none; }
+textarea {
+  all: unset;
+  display: block;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  padding: 0 12px;
+  width: 100%;
+  box-sizing: border-box;
+  scrollbar-color: #aaa #0000;
+  height: 4.9em;
+  overflow: hidden auto;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+select {
+  outline: none;
+  font: unset;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  display: block;
+  height: 1.8em;
+  padding: 0 8px;
+}
+select:disabled {
+  color: unset;
+  border: none;
+  appearance: none;
+}
+.enter_row {
+  display: flex;
+  gap: 0 .2em;
+  align-items: center;
+}
+#out_oven_date_select:not(:disabled) {
+  font-size: 18px;
+  font-weight: normal;
+}
+
+a {
+  color: #4560e3;
+}
+label {
+  display: flex;
+  gap: 0 .2em;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+
+#count_img, #pickup_method_img, #rest_img {
+  all: unset;
+  width: 100%;
+  max-height: 700px;
+  border-radius: 6px;
+  box-shadow: 4px 4px 8px #0003;
+  overflow: hidden;
+  display: block;
+}
+#rest_img[src=""] {
+  display: none;
+}
+#rest_notice {
+  margin-top: 20px;
+}
+
+
+#submit_btn {
+  all: unset;
+  display: none;
+  margin: 0 auto;
+  background: #ee9258;
+  padding: 8px 16px;
+  min-width: 60px;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: inset -2px -2px 4px #cf8150, 4px 4px 8px #0003;
+  color: #fff;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+#main[state="normal"] #submit_btn:not(:disabled) {
+  display: block;
+}
+
+
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 500px;
+}
+.table td {
+  border-bottom: 2px dashed #7d4e30;
+  padding: 4px 8px;
+  box-sizing: border-box;
+}
+#count_table td:last-child {
+  width: 140px;
+}
+#info_table .hidden {
+  display: none;
+}
+#info_table {
+  max-width: 700px;
+  white-space: nowrap;
+}
+#info_table td:where(:first-child) {
+  width: 30%;
+}
+#info_table td:where(:last-child) {
+  width: 70%;
+}
+@media (max-width: 480px) {
+  #info_table tr {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+  }
+  #info_table td {
+    border: none;
+    padding: 0;
+  }
+  #info_table td {
+    width: 100%;
+  }
+}
